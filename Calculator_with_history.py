@@ -2,6 +2,7 @@
 # Project: Calculator with File Handling
 # Language: Python
 # ============================================
+import math
 
 history = []
 
@@ -42,6 +43,10 @@ def add_numbers(a, b):
 
     result = a + b
 
+    # a very big result can't be shown as a number (inf)
+    if math.isinf(result):
+        return "Error: The result is too large."
+
     operation = f"{a} + {b} = {result}"
 
     history.append(operation)
@@ -55,6 +60,10 @@ def subtract_numbers(a, b):
 
     result = a - b
 
+    # a very big result can't be shown as a number (inf)
+    if math.isinf(result):
+        return "Error: The result is too large."
+
     operation = f"{a} - {b} = {result}"
 
     history.append(operation)
@@ -67,6 +76,10 @@ def subtract_numbers(a, b):
 def multiply_numbers(a, b):
 
     result = a * b
+
+    # a very big result can't be shown as a number (inf)
+    if math.isinf(result):
+        return "Error: The result is too large."
 
     operation = f"{a} * {b} = {result}"
 
@@ -83,6 +96,10 @@ def divide_numbers(a, b):
         return "Error: Division by zero is not allowed."
 
     result = a / b
+
+    # a very big result can't be shown as a number (inf)
+    if math.isinf(result):
+        return "Error: The result is too large."
 
     operation = f"{a} / {b} = {result}"
 
@@ -140,6 +157,11 @@ while True:
             num2 = float(input("Enter second number: "))
 
         except ValueError:
+            print("Please enter valid numbers.")
+            continue
+
+        # float() also accepts "nan" and "inf", which are not real numbers
+        if math.isnan(num1) or math.isinf(num1) or math.isnan(num2) or math.isinf(num2):
             print("Please enter valid numbers.")
             continue
 
