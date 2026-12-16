@@ -3,6 +3,7 @@
 # Language: Python
 # ============================================
 import math
+import sys
 
 history = []
 
@@ -11,6 +12,9 @@ history = []
 try:
     with open("history.txt", "r") as file:
         for line in file:
+            # skip empty lines so they don't show as empty history entries
+            if line.strip() == "":
+                continue
             history.append(line.strip())
 
 except FileNotFoundError:
@@ -109,6 +113,15 @@ def divide_numbers(a, b):
     return result
 
 
+# Ctrl-D (end of input) makes input() raise EOFError,
+# so we catch it and close the program nicely instead of crashing
+def get_input(prompt):
+    try:
+        return input(prompt)
+    except EOFError:
+        print("\nThank you for using Calculator!")
+        sys.exit()
+
 # Main Program
 while True:
 
@@ -124,7 +137,7 @@ while True:
 
 
     try:
-        choice = int(input("Enter choice (1-7): "))
+        choice = int(get_input("Enter choice (1-7): "))
 
     except ValueError:
         print("Invalid input!")
@@ -153,8 +166,8 @@ while True:
     elif choice in (1, 2, 3, 4):
 
         try:
-            num1 = float(input("Enter first number: "))
-            num2 = float(input("Enter second number: "))
+            num1 = float(get_input("Enter first number: "))
+            num2 = float(get_input("Enter second number: "))
 
         except ValueError:
             print("Please enter valid numbers.")
